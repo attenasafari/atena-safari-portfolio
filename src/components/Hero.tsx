@@ -102,7 +102,7 @@ export function Hero() {
           <FloatingWidget
             href="/about"
             title="About Atena"
-            meta="8+ yrs · Lead"
+            meta="8+ yrs · Product Design Lead"
             accent="var(--accent-pink-soft)"
             delayClass="animate-float-delayed"
             icon={

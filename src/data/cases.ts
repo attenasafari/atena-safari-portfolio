@@ -551,8 +551,8 @@ export const caseStudies: CaseStudy[] = [
         label: "Button expert",
         state: "v01.02",
         caption:
-          "Component set Button expert v01.02. Type: Filled or Outline. State: Default, Pressed, or Disabled. Size: Bold, Medium, or Light. Color scheme: Brand or Semantic. The sample label reads “Cancel order.”",
-        alt: "Button expert v01.02 component set. Sample buttons are labeled Cancel order",
+          "Sheet titled Button V01.02. Columns are Default, Pressed, Disabled, Hover, and Focus. The sample label reads “Cancel order.”",
+        alt: "Button V01.02 sheet with columns Default, Pressed, Disabled, Hover, and Focus. Sample buttons read Cancel order",
         badgeColor: "var(--accent-lime)",
         width: 1385,
         height: 1600,
@@ -563,8 +563,8 @@ export const caseStudies: CaseStudy[] = [
         label: "Category icons",
         state: "Isometric",
         caption:
-          "Isometric category icon strip: Cleaning, House, Repair, Moving, Car, Beauty, Organization, and Others.",
-        alt: "Horizontal strip of isometric category icons",
+          "Isometric category icon strip. It shows more than the eight named categories (Cleaning, House, Repair, Moving, Car, Beauty, Organization, Others). The extra icons are not labeled in the image.",
+        alt: "Horizontal strip of isometric category icons, more than eight, without labels",
         badgeColor: "var(--accent-amber)",
         width: 3600,
         height: 150,
@@ -646,8 +646,7 @@ export const caseStudies: CaseStudy[] = [
     tags: ["Fintech"],
     kind: "case",
     outcomeTeaser: "Hotel-booking MVP",
-    closingNote:
-      "Screens are not shown under NDA. Data shown is mock and results are shown as percentages due to NDA.",
+    closingNote: "Screens are not shown under NDA.",
     sections: [
       {
         id: "product",
@@ -657,7 +656,7 @@ export const caseStudies: CaseStudy[] = [
       {
         id: "role",
         title: "Role",
-        body: "Senior Product Designer, April 2022 – April 2023. She worked on the financial services, led 10 financial services on a 6-month timeline, and designed the hotel-booking MVP.",
+        body: "Senior Product Designer, April 2022 – April 2023. I worked on the financial services, led 10 financial services on a 6-month timeline, and designed the hotel-booking MVP.",
       },
       {
         id: "screens",
