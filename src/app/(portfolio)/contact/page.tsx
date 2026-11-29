@@ -1,11 +1,13 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact Atena Safari — email, LinkedIn, ADPList.",
-};
+export const metadata = pageMetadata({
+  title: "Contact — Atena Safari",
+  description:
+    "Contact Atena Safari, Product Design Lead — email, LinkedIn, and ADPList. Istanbul, Türkiye · Open to remote (EMEA/Global).",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

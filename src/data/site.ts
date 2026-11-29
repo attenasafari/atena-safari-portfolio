@@ -1,9 +1,13 @@
 export const site = {
   name: "Atena Safari",
   role: "Product Design Lead",
+  location: "Istanbul, Türkiye · Open to remote (EMEA/Global)",
   tagline:
     "I lead product design for marketplaces and fintech — research to systems to shipped features.",
   email: "atenasafari926@gmail.com",
+  resumePath: "/assets/Atena_Safari_Resume.pdf",
+  acharehContext:
+    "Two-sided home-services marketplace with 8M+ users and 23,000 service experts in 23 cities across 4 countries (Türkiye, Iraq, Iran, Canada); web and mobile. I lead a 2-person design team.",
   links: {
     linkedin: "https://www.linkedin.com/in/attena-safari/",
     adplist: "https://adplist.org/mentors/atena-safari",
@@ -15,7 +19,7 @@ export const site = {
     { href: "/contact", label: "Contact" },
   ],
   summary:
-    "Senior Product Design Lead with 10 years of experience driving end-to-end UX/UI across fintech, marketplace, and service-platform products. Design systems, UX research, data-driven decisions, and mentoring teams.",
+    "Product Design Lead with 8+ years of experience designing two-sided marketplace, service-platform, and fintech products for web and mobile. At Achareh, a home-services marketplace with 8M+ users, leads design across the customer and expert (service-provider) apps as a hands-on lead of a 2-person design team; shipped work raised search usage 80% and lifted average feature adoption on a new expert hub to 40%. Strong in UX research, A/B testing and funnel analysis (Metabase), design systems, and AI-assisted design workflows.",
   skills: [
     "Interaction design & design systems",
     "UX research (qual + quant)",
@@ -27,23 +31,16 @@ export const site = {
     {
       company: "Achareh",
       role: "Product Design Lead",
-      dates: "Apr 2023 – Present",
+      dates: "April 2023 – Present",
       blurb:
-        "End-to-end design across client and expert platforms — research, systems, conversion, and team mentorship.",
+        "Two-sided home-services marketplace with 8M+ users and 23,000 service experts in 23 cities across 4 countries (Türkiye, Iraq, Iran, Canada); web and mobile. I lead a 2-person design team.",
     },
     {
-      company: "780.ir",
+      company: "780.IR",
       role: "Senior Product Designer",
-      dates: "Apr 2022 – Apr 2023",
+      dates: "April 2022 – April 2023",
       blurb:
-        "Led design for ten financial services and a structured Figma design system under a tight timeline.",
-    },
-    {
-      company: "AGAPE-NGO",
-      role: "Art Director & Product Designer",
-      dates: "2020 – 2022",
-      blurb:
-        "Brand + product systems; campaigns; engagement lift from 64 seconds to 12 minutes on a key experience.",
+        "Fintech super app for everyday banking and financial needs: bill and tax payments, money transfers, bus and flight tickets, and hotel booking. Led 10 financial services on a 6-month timeline and designed the hotel-booking MVP.",
     },
   ],
 };

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 // Google Fonts sometimes returns extensionless /l/font?kit= URLs. Turbopack
@@ -28,12 +30,13 @@ const figtree = localFont({
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Atena Safari — Product Design Lead",
-    template: "%s · Atena Safari",
-  },
-  description:
-    "Case-study portfolio of Atena Safari, Product Design Lead — marketplaces, fintech, design systems, and data-driven UX.",
+  metadataBase: new URL(siteUrl),
+  ...pageMetadata({
+    title: "Atena Safari — Product Design Lead",
+    description:
+      "Atena Safari, Product Design Lead. Istanbul, Türkiye · Open to remote (EMEA/Global). Case studies in marketplace and fintech product design.",
+    path: "/",
+  }),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -43,6 +46,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${fredoka.variable} ${figtree.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col font-[family-name:var(--font-figtree)]">
+        <Script id="enable-js" strategy="beforeInteractive">
+          {`document.documentElement.classList.add("js")`}
+        </Script>
         {children}
       </body>
     </html>

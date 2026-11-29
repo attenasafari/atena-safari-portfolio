@@ -41,6 +41,8 @@ export type CaseVisual = {
   badgeColor: string;
   width: number;
   height: number;
+  /** Landscape documentation uses the full card; phone screens stay in a device frame. */
+  layout?: "wide" | "device";
 };
 
 export type CaseStudy = {
@@ -68,6 +70,8 @@ export type CaseStudy = {
   visuals?: CaseVisual[];
   visualsNote?: string;
   visualsTitle?: string;
+  /** Shown at the end of the case. Existing outcome notes stay on the metrics block. */
+  closingNote?: string;
   sections: CaseSection[];
 };
 
@@ -450,6 +454,217 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: "achareh-design-system",
+    title: "One design system, two audiences",
+    eyebrow: "Achareh · Design system",
+    company: "Achareh",
+    role: "Product Design Lead",
+    timeframe: "April 2023 – Present",
+    summary:
+      "A design system for both Achareh audiences — component library, design tokens, and documentation — including a color system for the expert sub-brand.",
+    accent: "var(--accent-mint)",
+    tags: ["Design system", "Color", "Tokens"],
+    featured: true,
+    kind: "case",
+    outcomeTeaser: "Expert color system",
+    visualsTitle: "Documentation and product",
+    visualsNote:
+      "Brand-book pages, the expert button set, category icons, and a service landing. Persian UI is translated in the captions. City names and phone numbers in the product screens are blurred.",
+    closingNote:
+      "Screens translated from the Persian app for this portfolio. Data shown is mock; results are shared as percentages under NDA.",
+    visuals: [
+      {
+        src: "/cases/achareh-design-system/brandbook-cover.png",
+        label: "Color brand book",
+        state: "Cover",
+        caption:
+          "Experts sub-brand color brand book. Three roles: Expert Identity #09314A, Product Primary #00789A, and Main Brand / Logo #00BFA5.",
+        alt: "Cover of the Achareh experts sub-brand color brand book with three color roles",
+        badgeColor: "var(--accent-mint)",
+        width: 1600,
+        height: 900,
+        layout: "wide",
+      },
+      {
+        src: "/cases/achareh-design-system/brandbook-color-system.png",
+        label: "Three roles",
+        state: "Color system",
+        caption:
+          "Main Brand / Logo #00BFA5 is for the logo only and stays locked to the main brand. Product Primary #00789A is for buttons, active tabs, and UI emphasis. Expert Identity #09314A is for backgrounds, splash, and identity graphics.",
+        alt: "Three expert color roles: logo green, product primary teal, and identity navy",
+        badgeColor: "var(--accent-sky)",
+        width: 1600,
+        height: 900,
+        layout: "wide",
+      },
+      {
+        src: "/cases/achareh-design-system/brandbook-shades.png",
+        label: "Shade scales",
+        state: "50–900",
+        caption:
+          "Each role — Expert Identity, Product Primary, and Main Brand / Logo — has a shade scale from 50 to 900.",
+        alt: "Shade scales from 50 to 900 for the three expert color roles",
+        badgeColor: "var(--accent-sky)",
+        width: 1600,
+        height: 900,
+        layout: "wide",
+      },
+      {
+        src: "/cases/achareh-design-system/brandbook-rules.png",
+        label: "Usage rules",
+        state: "Do / don’t",
+        caption:
+          "Usage rules for the expert sub-brand. The logo stays the main-brand green. White text contrast is checked against WCAG 2.1.",
+        alt: "Do and don’t rules for the expert sub-brand colors, including WCAG contrast notes",
+        badgeColor: "var(--accent-amber)",
+        width: 3840,
+        height: 2160,
+        layout: "wide",
+      },
+      {
+        src: "/cases/achareh-design-system/product-web.png",
+        label: "Web product",
+        state: "Color in product",
+        caption:
+          "The same roles in the web product: Expert Identity on the background, Product Primary on the button, and the main-brand green on the logo only.",
+        alt: "Expert web registration screen using navy background, teal button, and green logo",
+        badgeColor: "var(--accent-mint)",
+        width: 3840,
+        height: 2160,
+        layout: "wide",
+      },
+      {
+        src: "/cases/achareh-design-system/product-app.png",
+        label: "Expert app",
+        state: "Color in product",
+        caption:
+          "Expert app screens: identity navy on the splash and background, Product Primary on buttons and the active tab, logo locked to the main-brand green. The city and neighborhood on the job cards are blurred.",
+        alt: "Expert app screens showing the color roles, with location text blurred",
+        badgeColor: "var(--accent-mint)",
+        width: 3840,
+        height: 2160,
+        layout: "wide",
+      },
+      {
+        src: "/cases/achareh-design-system/button-expert.png",
+        label: "Button expert",
+        state: "v01.02",
+        caption:
+          "Sheet titled Button V01.02. Columns are Default, Pressed, Disabled, Hover, and Focus. The sample label reads “Cancel order.”",
+        alt: "Button V01.02 sheet with columns Default, Pressed, Disabled, Hover, and Focus. Sample buttons read Cancel order",
+        badgeColor: "var(--accent-lime)",
+        width: 1385,
+        height: 1600,
+        layout: "wide",
+      },
+      {
+        src: "/cases/achareh-design-system/category-icons-strip.png",
+        label: "Category icons",
+        state: "Isometric",
+        caption:
+          "Isometric category icon strip. It shows more than the eight named categories (Cleaning, House, Repair, Moving, Car, Beauty, Organization, Others). The extra icons are not labeled in the image.",
+        alt: "Horizontal strip of isometric category icons, more than eight, without labels",
+        badgeColor: "var(--accent-amber)",
+        width: 3600,
+        height: 150,
+        layout: "wide",
+      },
+      {
+        src: "/cases/achareh-design-system/category-icons.png",
+        label: "Icons in layouts",
+        state: "Isometric",
+        caption:
+          "Isometric category icons — Cleaning, House, Repair, Moving, Car, Beauty, Organization, and Others — used across service layouts. Phone numbers in the page footer are blurred.",
+        alt: "Isometric category icons placed in service page layouts, with footer phone numbers blurred",
+        badgeColor: "var(--accent-coral)",
+        width: 2000,
+        height: 821,
+        layout: "wide",
+      },
+      {
+        src: "/cases/achareh-design-system/landing-dishwasher.png",
+        label: "Service landing",
+        state: "Shared template",
+        caption:
+          "A service landing (dishwasher repair) on the shared template. The city name in the header and in the price line, and the phone number in the header, are blurred.",
+        alt: "Dishwasher repair landing page with the city name and header phone number blurred",
+        badgeColor: "var(--accent-mint)",
+        width: 780,
+        height: 2680,
+        layout: "device",
+      },
+    ],
+    sections: [
+      {
+        id: "role",
+        title: "Role",
+        body: "Product Design Lead, with a 2-person design team. Own and scale the design system for both audiences (component library, design tokens, documentation) and work with frontend engineers on accurate implementation; kept 500+ service landing pages in 8 categories consistent.",
+      },
+      {
+        id: "color",
+        title: "Expert color roles",
+        body: "The expert sub-brand uses three color roles. Each has a 50–900 shade scale.",
+        bullets: [
+          "Expert Identity #09314A — backgrounds, splash, and identity graphics.",
+          "Product Primary #00789A — buttons, active tabs, and UI emphasis.",
+          "Main Brand / Logo #00BFA5 — logo only, locked to the main brand.",
+        ],
+      },
+      {
+        id: "why",
+        title: "Why the expert color changed",
+        body: "The expert product should look more professional, and white text on the current color had poor contrast, checked against WCAG 2.1.",
+      },
+      {
+        id: "tokens",
+        title: "Tokens",
+        body: "Figma Variables collections “Expert Color system” and “Client Color system”, with semantic tokens such as System/Primary/Primary and System/Primary/On Primary.",
+      },
+      {
+        id: "button",
+        title: "Expert button",
+        body: "Component set “Button expert v01.02” with variants: type Filled or Outline; state Default, Pressed, or Disabled; size Bold, Medium, or Light; color scheme Brand or Semantic.",
+      },
+      {
+        id: "icons",
+        title: "Category icons",
+        body: "Isometric category icons: Cleaning, House, Repair, Moving, Car, Beauty, Organization, and Others.",
+      },
+    ],
+  },
+  {
+    slug: "780-ir",
+    title: "Financial services for a fintech super app",
+    eyebrow: "780.IR · Fintech",
+    company: "780.IR",
+    role: "Senior Product Designer",
+    timeframe: "April 2022 – April 2023",
+    summary:
+      "780.IR is a fintech super app for everyday banking and financial needs: bill and tax payments, money transfers, bus and flight tickets, and hotel booking.",
+    accent: "var(--accent-sky)",
+    tags: ["Fintech"],
+    kind: "case",
+    outcomeTeaser: "Hotel-booking MVP",
+    closingNote: "Screens are not shown under NDA.",
+    sections: [
+      {
+        id: "product",
+        title: "Product",
+        body: "780.IR is a fintech super app for everyday banking and financial needs: bill and tax payments, money transfers, bus and flight tickets, and hotel booking.",
+      },
+      {
+        id: "role",
+        title: "Role",
+        body: "Senior Product Designer, April 2022 – April 2023. I worked on the financial services, led 10 financial services on a 6-month timeline, and designed the hotel-booking MVP.",
+      },
+      {
+        id: "screens",
+        title: "Screens",
+        body: "Screens are not shown under NDA.",
+      },
+    ],
+  },
 ];
 
 export function getCaseBySlug(slug: string): CaseStudy | undefined {
@@ -458,6 +673,22 @@ export function getCaseBySlug(slug: string): CaseStudy | undefined {
 
 export function getFeaturedCase(): CaseStudy {
   return caseStudies.find((c) => c.featured) ?? caseStudies[0];
+}
+
+/** Homepage order: moving calculator, My Desk, customer home, then the design system. */
+const homeCaseOrder = [
+  "moving-price-checkout",
+  "achareh-my-desk",
+  "achareh-customer-home",
+  "achareh-design-system",
+  "achareh-expert-messages",
+  "780-ir",
+];
+
+export function getHomeCases(): CaseStudy[] {
+  return homeCaseOrder
+    .map((slug) => getCaseBySlug(slug))
+    .filter((c): c is CaseStudy => Boolean(c));
 }
 
 export function getWorkListEntries(): CaseStudy[] {

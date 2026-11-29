@@ -105,11 +105,20 @@ nav a:focus-visible {
   outline-offset: 2px;
 }
 
+/* Full name is visible with JS off. The typed treatment is enhancement. */
 .name-still {
-  display: none;
+  display: inline-block;
 }
 
 .name-typed {
+  display: none;
+}
+
+html.js .name-still {
+  display: none;
+}
+
+html.js .name-typed {
   display: inline-block;
 }
 
@@ -238,11 +247,13 @@ nav a:focus-visible {
     animation: none;
   }
 
-  .name-still {
+  .name-still,
+  html.js .name-still {
     display: inline-block;
   }
 
-  .name-typed {
+  .name-typed,
+  html.js .name-typed {
     display: none;
   }
 }
