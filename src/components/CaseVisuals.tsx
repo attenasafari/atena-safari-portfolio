@@ -40,7 +40,9 @@ export function CaseVisuals({
         {visuals.map((visual, index) => (
           <li
             key={visual.src}
-            className="flex flex-col overflow-hidden rounded-[1.5rem] border-[2.5px] border-[var(--ink)] bg-[var(--bg-elevated)] shadow-[var(--shadow-soft)]"
+            className={`flex flex-col overflow-hidden rounded-[1.5rem] border-[2.5px] border-[var(--ink)] bg-[var(--bg-elevated)] shadow-[var(--shadow-soft)] ${
+              visual.layout === "wide" ? "md:col-span-full" : ""
+            }`}
           >
             <div className="flex items-center justify-between gap-2 border-b-2 border-[var(--ink)] px-4 py-3">
               <span
@@ -61,7 +63,11 @@ export function CaseVisuals({
                 </span>
               ) : null}
             </div>
-            <div className="relative mx-auto w-full max-w-[20rem] bg-[linear-gradient(180deg,#eef8f6,#f7f4ee)] px-4 py-5">
+            <div
+              className={`relative mx-auto w-full bg-[linear-gradient(180deg,#eef8f6,#f7f4ee)] px-4 py-5 ${
+                visual.layout === "wide" ? "max-w-4xl" : "max-w-[20rem]"
+              }`}
+            >
               <div className="overflow-hidden rounded-[1.25rem] border-2 border-[var(--ink)] bg-white shadow-[var(--shadow-key)]">
                 <Image
                   src={withBasePath(visual.src)}
@@ -69,7 +75,11 @@ export function CaseVisuals({
                   width={visual.width}
                   height={visual.height}
                   className="h-auto w-full"
-                  sizes="(max-width: 768px) 90vw, 320px"
+                  sizes={
+                    visual.layout === "wide"
+                      ? "(max-width: 768px) 90vw, 720px"
+                      : "(max-width: 768px) 90vw, 320px"
+                  }
                   priority={index === 0}
                 />
               </div>

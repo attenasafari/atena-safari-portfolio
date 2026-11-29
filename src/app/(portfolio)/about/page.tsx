@@ -1,19 +1,69 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { KeycapCta } from "@/components/KeycapCta";
 import { site } from "@/data/site";
+import { withBasePath } from "@/lib/base-path";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: "About Atena Safari — Product Design Lead across marketplaces and fintech.",
-};
+export const metadata = pageMetadata({
+  title: "About — Atena Safari",
+  description:
+    "Product Design Lead with 8+ years of experience. Istanbul, Türkiye · Open to remote (EMEA/Global).",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
     <>
       <PageHeader title="About" description={site.summary} />
-      <div className="mx-auto grid w-full max-w-[var(--content-max)] gap-8 px-[var(--page-pad)] pb-20 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="mx-auto w-full max-w-[var(--content-max)] px-[var(--page-pad)]">
+        <p className="text-base text-[var(--ink)] sm:text-lg">{site.location}</p>
+        <a
+          href={withBasePath(site.resumePath)}
+          className="mt-4 inline-flex rounded-[1rem] border-[2px] border-[var(--ink)] bg-[var(--bg-elevated)] px-4 py-2 text-sm font-semibold shadow-[var(--shadow-soft)] transition-transform hover:-translate-y-0.5"
+        >
+          Download resume
+        </a>
+      </div>
+      <section className="mx-auto mt-10 w-full max-w-[var(--content-max)] px-[var(--page-pad)]">
+        <h2 className="font-[family-name:var(--font-fredoka)] text-2xl font-semibold">How I lead</h2>
+        <ul className="mt-4 max-w-3xl space-y-3">
+          {[
+            "Hands-on Product Design Lead of a 2-person design team at Achareh.",
+            "Set up design workflows, design reviews, and quality standards.",
+            "Partners with product managers, business analysts, engineers, QA, and marketing.",
+            "Plans and runs interviews, surveys, moderated and unmoderated usability tests, and personas.",
+            "Uses Metabase, n8n, and AI tools.",
+          ].map((item) => (
+            <li key={item} className="flex items-start gap-3 text-[var(--ink-muted)]">
+              <span
+                aria-hidden
+                className="mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-[0.3rem] bg-[var(--accent-pink)] shadow-[2px_2px_0_rgba(26,26,26,0.18)]"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+          <li className="flex items-start gap-3 text-[var(--ink-muted)]">
+            <span
+              aria-hidden
+              className="mt-1.5 inline-block h-2.5 w-2.5 shrink-0 rounded-[0.3rem] bg-[var(--accent-pink)] shadow-[2px_2px_0_rgba(26,26,26,0.18)]"
+            />
+            <span>
+              Mentors on{" "}
+              <a
+                href={site.links.adplist}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-[var(--ink)] underline decoration-[var(--accent-pink)] underline-offset-4"
+              >
+                ADPList
+              </a>
+              .
+            </span>
+          </li>
+        </ul>
+      </section>
+      <div className="mx-auto mt-10 grid w-full max-w-[var(--content-max)] gap-8 px-[var(--page-pad)] pb-20 lg:grid-cols-[1.2fr_0.8fr]">
         <section className="space-y-4">
           <h2 className="font-[family-name:var(--font-fredoka)] text-2xl font-semibold">
             Experience

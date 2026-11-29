@@ -11,6 +11,8 @@ import {
   getSiblingCases,
 } from "@/data/cases";
 import { withBasePath } from "@/lib/base-path";
+import { pageMetadata } from "@/lib/seo";
+import { site } from "@/data/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -27,10 +29,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const study = getCaseBySlug(slug);
   if (!study) return { title: "Case study" };
-  return {
-    title: study.title,
-    description: study.summary,
-  };
+  return pageMetadata({
+    title: `${study.title} — Atena Safari`,
+    description: `${study.summary} Atena Safari, Product Design Lead.`,
+    path: `/work/${study.slug}`,
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
@@ -83,6 +86,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
           {study.title}
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-[var(--ink-muted)]">{study.summary}</p>
+        {study.company === "Achareh" ? (
+          <p className="mt-4 max-w-3xl leading-relaxed text-[var(--ink-muted)]">
+            {site.acharehContext}
+          </p>
+        ) : null}
 
         <dl className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
@@ -104,7 +112,22 @@ export default async function CaseStudyPage({ params }: PageProps) {
           ))}
         </dl>
 
-        {heroVisual ? (
+        {heroVisual?.layout === "wide" ? (
+          <div className="mt-8 overflow-hidden rounded-[1.75rem] border-[2.5px] border-[var(--ink)] bg-[var(--bg-elevated)] shadow-[var(--shadow-soft)]">
+            <Image
+              src={withBasePath(heroVisual.src)}
+              alt={heroVisual.alt}
+              width={heroVisual.width}
+              height={heroVisual.height}
+              className="h-auto w-full"
+              sizes="(max-width: 768px) 100vw, 960px"
+              priority
+            />
+            <p className="px-6 py-4 text-sm leading-relaxed text-[var(--ink-muted)]">
+              {heroVisual.caption}
+            </p>
+          </div>
+        ) : heroVisual ? (
           <div className="mt-8 overflow-hidden rounded-[1.75rem] border-[2.5px] border-[var(--ink)] bg-[var(--bg-elevated)] shadow-[var(--shadow-soft)]">
             <div className="grid gap-0 md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
               <div
@@ -361,6 +384,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
           ) : null}
         </aside>
       </div>
+
+      {study.closingNote ? (
+        <p className="mt-10 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
+          {study.closingNote}
+        </p>
+      ) : null}
 
       {(prev || next) && (
         <nav

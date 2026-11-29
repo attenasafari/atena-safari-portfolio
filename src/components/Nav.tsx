@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
+import { withBasePath } from "@/lib/base-path";
 
 export function Nav() {
   const pathname = usePathname();
@@ -38,6 +39,12 @@ export function Nav() {
             </Link>
           );
         })}
+        <a
+          href={withBasePath(site.resumePath)}
+          className="rounded-[var(--radius-pill)] px-3 py-1.5 text-sm font-semibold text-[#1a1a1a] underline decoration-[var(--accent-pink)] underline-offset-4"
+        >
+          Download resume
+        </a>
       </nav>
     </header>
   );
