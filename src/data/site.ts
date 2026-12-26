@@ -42,5 +42,19 @@ export const site = {
       blurb:
         "Fintech super app for everyday banking and financial needs: bill and tax payments, money transfers, bus and flight tickets, and hotel booking. Led 10 financial services on a 6-month timeline and designed the hotel-booking MVP.",
     },
+    {
+      company: "Daapapp",
+      role: "Product Designer",
+      dates: "February 2020 – February 2022",
+      blurb:
+        "Fintech startup. I led a team of 4 designers on UI, interaction flows, branding, and the website, and delivered 2 platform designs from user flows to high-fidelity prototypes. I ran usability tests and Hotjar heatmap analysis, and designed Lottie animations for gamification.",
+    },
+    {
+      company: "Foxdoor",
+      role: "Product Designer",
+      dates: "January 2019 – February 2020",
+      blurb:
+        "I led a team of 3 designers and created a design system for consistency across products. The work covered UI, interaction flows, branding, and websites for kiosk ordering, fintech, counter, and water-solution products, plus usability tests.",
+    },
   ],
 };
