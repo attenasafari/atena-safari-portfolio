@@ -1,114 +1,169 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
-const chapters = [
+const steps = [
   {
-    id: "research",
-    title: "Frame and research",
-    body: "I plan and run interviews, surveys, moderated and unmoderated usability tests, and personas. On Achareh I also use Metabase for A/B tests and funnel analysis, so a redesign starts from where people actually drop.",
-    drawing: "research",
+    title: "Build shared empathy across the team",
+    body: "I bring PMs, engineers, and analysts into user conversations—not just designers. When the whole team hears customers and service experts directly, every trade-off gets sharper and what we ship gets better.",
   },
   {
-    id: "systems",
-    title: "Systems and craft",
-    body: "I own and scale the design system for both Achareh audiences: component library, tokens, and documentation. White text contrast on the expert colors was checked against WCAG 2.1. The same system kept 500+ service landing pages in 8 categories consistent.",
-    drawing: "systems",
+    title: "Align on the problem before touching solutions",
+    body: "Before anyone opens Figma or debates screens, we agree on the actual problem we're solving. Handing a team a preset solution kills ownership; giving everyone space to understand the problem unlocks much better work.",
   },
   {
-    id: "ship",
-    title: "Ship with engineering",
-    body: "I work with product managers, business analysts, engineers, QA, and marketing. Frontend engineers implement the system with me. n8n automates funnel reporting, and AI tools cover routine design tasks.",
-    drawing: "ship",
+    title: "Pull ideas from the whole room",
+    body: "Strong ideas rarely come from one person working in isolation. I run quick sketching and critique sessions with designers, engineers, and PMs so we explore wider options early instead of anchoring on the first one.",
   },
   {
-    id: "lead",
-    title: "Lead and mentor",
-    body: "At Achareh I am the hands-on Product Design Lead of a 2-person design team. I set up design workflows, design reviews, and quality standards, and I still work in the research, flows, and UI. I also mentor on ADPList.",
-    drawing: "lead",
+    title: "Prototype just enough to test with real users",
+    body: "I build the smallest prototype that makes an idea feel real, then put it in front of representative users. The goal is honest feedback on the concept and flow, not a polished presentation.",
+  },
+  {
+    title: "Iterate, measure, and go round again",
+    body: "The first release is rarely the final answer. I track real adoption and drop-off after launch, learn from both users and the team, and tighten the next pass—each cycle gets faster and more accurate.",
   },
 ] as const;
 
-function Drawing({ kind }: { kind: (typeof chapters)[number]["drawing"] }) {
-  if (kind === "research") {
-    return (
-      <svg viewBox="0 0 220 140" className="h-36 w-full" aria-hidden>
-        <rect x="16" y="24" width="120" height="88" rx="16" fill="#f3e6de" />
-        <path className="micro-draw" d="M36 78 C58 48, 78 96, 112 58" fill="none" stroke="#00789A" strokeWidth="3" />
-        <circle cx="168" cy="70" r="28" fill="#00BFA5" />
-        <circle cx="168" cy="70" r="12" fill="#faf8f4" />
-      </svg>
-    );
-  }
-  if (kind === "systems") {
-    return (
-      <svg viewBox="0 0 220 140" className="h-36 w-full" aria-hidden>
-        <rect x="24" y="28" width="52" height="52" rx="12" fill="#09314A" />
-        <rect x="86" y="28" width="52" height="52" rx="12" fill="#00789A" />
-        <rect x="148" y="28" width="52" height="52" rx="12" fill="#00BFA5" />
-        <path className="micro-draw" d="M40 108 H184" stroke="#09314A" strokeWidth="3" />
-      </svg>
-    );
-  }
-  if (kind === "ship") {
-    return (
-      <svg viewBox="0 0 220 140" className="h-36 w-full" aria-hidden>
-        <circle cx="48" cy="70" r="18" fill="#09314A" />
-        <circle cx="110" cy="70" r="18" fill="#00789A" />
-        <circle cx="172" cy="70" r="18" fill="#00BFA5" />
-        <path className="micro-draw" d="M66 70 H92 M128 70 H154" stroke="#09314A" strokeWidth="3" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 220 140" className="h-36 w-full" aria-hidden>
-      <circle cx="78" cy="62" r="22" fill="#09314A" />
-      <circle cx="128" cy="62" r="22" fill="#00789A" />
-      <path className="micro-draw" d="M52 108 C78 88, 128 88, 160 108" fill="none" stroke="#00BFA5" strokeWidth="4" />
-    </svg>
-  );
+function padStep(index: number) {
+  return String(index + 1).padStart(2, "0");
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 export function HowIWork() {
   const [active, setActive] = useState(0);
+  const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
+  const frame = useRef(0);
+  const lockUntil = useRef(0);
+
+  const updateActive = useCallback(() => {
+    if (window.innerWidth < 900) return;
+    if (performance.now() < lockUntil.current) return;
+
+    const viewportCenter = window.innerHeight / 2;
+    let best = 0;
+    let bestDist = Number.POSITIVE_INFINITY;
+
+    stepRefs.current.forEach((node, index) => {
+      if (!node) return;
+      const rect = node.getBoundingClientRect();
+      const mid = rect.top + rect.height / 2;
+      const dist = Math.abs(mid - viewportCenter);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = index;
+      }
+    });
+
+    setActive((current) => {
+      if (current === best) return current;
+      const currentNode = stepRefs.current[current];
+      if (!currentNode) return best;
+      const rect = currentNode.getBoundingClientRect();
+      const currentDist = Math.abs(rect.top + rect.height / 2 - viewportCenter);
+      // Hold the current step until another is clearly closer, so the rail never flickers.
+      return bestDist + 28 < currentDist ? best : current;
+    });
+  }, []);
+
+  const goToStep = useCallback((index: number) => {
+    const node = stepRefs.current[index];
+    if (!node) return;
+    setActive(index);
+    lockUntil.current = performance.now() + 800;
+    node.scrollIntoView({
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+      block: "center",
+    });
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      cancelAnimationFrame(frame.current);
+      frame.current = requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame.current);
+    };
+  }, [updateActive]);
+
+  const activeStep = steps[active];
 
   return (
-    <section id="how-i-work" className="mx-auto w-full max-w-[var(--content-max)] px-[var(--page-pad)] py-16">
-      <h2 className="display text-4xl text-[var(--navy)] sm:text-5xl">How I work</h2>
-      <p className="mt-4 max-w-2xl text-[var(--ink-muted)]">
-        Research, the design system, shipping with the team, and leading the two designers at Achareh.
-      </p>
-      <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="How I work">
-        {chapters.map((chapter, index) => (
-          <button
-            key={chapter.id}
-            type="button"
-            role="tab"
-            aria-selected={active === index}
-            className="how-tab rounded-full bg-[var(--bg-warm)] px-4 py-2 text-sm font-semibold text-[var(--navy)]"
-            onClick={() => setActive(index)}
-            onMouseEnter={() => setActive(index)}
-          >
-            {chapter.title}
-          </button>
-        ))}
-      </div>
-      <div className="mt-6 grid gap-4">
-        {chapters.map((chapter, index) => (
-          <article
-            key={chapter.id}
-            className="how-panel rounded-[1.5rem] bg-[var(--bg-warm)] p-5 sm:p-7"
-            data-active={active === index ? "true" : "false"}
-          >
-            <div className="grid items-center gap-6 md:grid-cols-[1fr_16rem]">
-              <div>
-                <h3 className="font-display text-3xl text-[var(--navy)]">{chapter.title}</h3>
-                <p className="mt-3 max-w-2xl leading-relaxed text-[var(--ink)]">{chapter.body}</p>
+    <section id="how-i-work" className="how-band">
+      <div className="how-inner">
+        <h2 className="display text-4xl text-[var(--navy)] sm:text-5xl">How I work</h2>
+        <p className="how-lead">
+          Involve users early and often. Learn from real behavior, then iterate.
+        </p>
+
+        <div className="how-layout">
+          <ol className="how-steps">
+            {steps.map((step, index) => {
+              const number = padStep(index);
+              const isActive = active === index;
+              return (
+                <li
+                  key={step.title}
+                  id={`how-step-${number}`}
+                  ref={(node) => {
+                    stepRefs.current[index] = node;
+                  }}
+                  className="how-step"
+                  data-active={isActive ? "true" : "false"}
+                >
+                  <button
+                    type="button"
+                    className="how-step-btn"
+                    onClick={() => goToStep(index)}
+                    aria-current={isActive ? "step" : undefined}
+                  >
+                    <span className="how-inline-num" aria-hidden="true">
+                      {number}/
+                    </span>
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+
+          <div className="how-rail">
+            <div className="how-sticky">
+              <span key={active} className="how-giant" aria-hidden="true">
+                {padStep(active)}
+              </span>
+              <div className="how-pills" role="group" aria-label="How I work steps">
+                {steps.map((step, index) => {
+                  const number = padStep(index);
+                  return (
+                    <button
+                      key={step.title}
+                      type="button"
+                      className="how-pill"
+                      data-active={index === active ? "true" : "false"}
+                      data-done={index <= active ? "true" : "false"}
+                      aria-label={`Go to step ${number}`}
+                      aria-current={index === active ? "step" : undefined}
+                      onClick={() => goToStep(index)}
+                    />
+                  );
+                })}
               </div>
-              <Drawing kind={chapter.drawing} />
+              <p className="how-rail-title">{activeStep.title}</p>
             </div>
-          </article>
-        ))}
+          </div>
+        </div>
       </div>
     </section>
   );
