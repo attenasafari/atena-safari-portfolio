@@ -31,7 +31,7 @@ export function HeroPortrait() {
         ref={frameRef}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="hero-portrait-tilt m-0 w-full max-w-[250px] sm:max-w-[270px] lg:max-w-[19.25rem]"
+        className="hero-portrait-tilt m-0 w-full max-w-[clamp(165px,45vw,185px)] md:max-w-[270px] lg:max-w-[19.25rem]"
         style={{
           ["--tilt-x" as string]: "0deg",
           ["--tilt-y" as string]: "0deg",
@@ -44,7 +44,7 @@ export function HeroPortrait() {
             width={647}
             height={1106}
             preload
-            sizes="(max-width: 1023px) 270px, 308px"
+            sizes="(max-width: 767px) 185px, (max-width: 1023px) 270px, 308px"
             className="hero-portrait-image h-auto w-full"
           />
         </div>
