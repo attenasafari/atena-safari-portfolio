@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HeroIllustration } from "@/components/HeroIllustration";
+import { HeroPortrait } from "@/components/HeroPortrait";
 import { site } from "@/data/site";
 import { withBasePath } from "@/lib/base-path";
 
@@ -44,7 +44,7 @@ export function Hero() {
             <Link href="/work" className="underline decoration-[var(--mint)] underline-offset-4">See the work</Link>
           </p>
         </div>
-        <HeroIllustration />
+        <HeroPortrait />
       </div>
 
       <ul className="mt-10 grid gap-3 md:grid-cols-3">
