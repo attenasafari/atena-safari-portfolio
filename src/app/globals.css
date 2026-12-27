@@ -305,30 +305,26 @@ body {
   }
 }
 
-/* Hero illustration motion */
-.illu-orbit { transform-origin: 210px 168px; animation: orbit 18s linear infinite; }
-.illu-float { animation: drift 5.5s var(--ease) infinite; }
-.illu-float-delayed { animation: drift 6.4s var(--ease) infinite; animation-delay: -2s; }
-.illu-pulse { animation: token-pulse 3.2s ease-in-out infinite; }
-.illu-dash { stroke-dasharray: 6 8; animation: dash 8s linear infinite; }
+/* Hero collage portrait: gentle float, plus a light hover tilt from JS. */
+.hero-portrait-tilt {
+  transform: perspective(920px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 240ms var(--ease);
+}
 
-@keyframes orbit { to { transform: rotate(360deg); } }
-@keyframes drift {
+.hero-portrait-float {
+  animation: hero-portrait-float 7s var(--ease) infinite;
+}
+
+.hero-portrait-image {
+  display: block;
+  filter: drop-shadow(0 14px 18px rgba(19, 38, 48, 0.13));
+}
+
+@keyframes hero-portrait-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-6px); }
 }
-@keyframes token-pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
-@keyframes dash { to { stroke-dashoffset: -56; } }
-
-.micro-draw {
-  stroke-dasharray: 180;
-  stroke-dashoffset: 180;
-  animation: draw 1.4s var(--ease) forwards;
-}
-@keyframes draw { to { stroke-dashoffset: 0; } }
 
 .work-card {
   transition: transform 280ms var(--ease);
@@ -356,10 +352,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .illu-orbit, .illu-float, .illu-float-delayed, .illu-pulse, .illu-dash, .micro-draw {
-    animation: none;
-  }
-  .micro-draw { stroke-dashoffset: 0; }
+  .hero-portrait-float { animation: none; }
+  .hero-portrait-tilt { transform: none; transition: none; }
   .work-card, .work-shot, .btn { transition: none; }
   .work-card:hover, .btn:hover { transform: none; }
   .how-giant { animation: none; }
