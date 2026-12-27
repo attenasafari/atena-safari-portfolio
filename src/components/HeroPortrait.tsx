@@ -31,20 +31,21 @@ export function HeroPortrait() {
         ref={frameRef}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
-        className="hero-portrait-tilt m-0 w-full max-w-[280px] sm:max-w-[300px] lg:max-w-[23.25rem]"
+        className="hero-portrait-tilt m-0 w-full max-w-[250px] sm:max-w-[270px] lg:max-w-[19.25rem]"
         style={{
           ["--tilt-x" as string]: "0deg",
           ["--tilt-y" as string]: "0deg",
         }}
       >
-        <div className="hero-portrait-float relative aspect-[3/4] overflow-hidden rounded-[1.4rem] border border-[#e6d9c8] bg-[#F8F5EE] shadow-[0_16px_36px_rgba(19,38,48,0.10)]">
+        <div className="hero-portrait-float">
           <Image
-            src={withBasePath("/assets/atena-hero-collage.jpg")}
+            src={withBasePath("/assets/atena-hero-collage.png")}
             alt="Illustrated editorial collage portrait of Atena Safari"
-            fill
+            width={647}
+            height={1106}
             preload
-            sizes="(max-width: 1023px) 300px, 372px"
-            className="object-contain object-center"
+            sizes="(max-width: 1023px) 270px, 308px"
+            className="hero-portrait-image h-auto w-full"
           />
         </div>
       </figure>
