@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
   title: "Work — Atena Safari",
   description:
-    "Case studies by Atena Safari, Product Design Lead — Achareh customer and expert products, the design system, and 780.IR.",
+    "Case studies by Atena Safari, Product Design Lead — Achareh customer and expert products, and 780.IR.",
   path: "/work",
 });
 
@@ -14,7 +14,7 @@ export default function WorkPage() {
     <>
       <PageHeader
         title="Selected work"
-        description="Case studies across Achareh customer and expert experiences, the design system, and 780.IR."
+        description="Case studies across Achareh customer and expert experiences, and 780.IR."
       />
       <CaseList />
     </>

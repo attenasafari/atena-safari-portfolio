@@ -6,7 +6,6 @@ import { AdoptionBars } from "@/components/AdoptionBars";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { CaseVisuals } from "@/components/CaseVisuals";
 import { MessagingTone } from "@/components/MessagingTone";
-import { TokenPlayground } from "@/components/TokenPlayground";
 import {
   caseStudies,
   getCaseBySlug,
@@ -137,12 +136,6 @@ export default async function CaseStudyPage({ params }: PageProps) {
       ) : null}
 
       {before && after ? <BeforeAfter before={before} after={after} /> : null}
-
-      {study.slug === "achareh-design-system" ? (
-        <div className="-mx-[var(--page-pad)]">
-          <TokenPlayground heading="Try the two audiences" />
-        </div>
-      ) : null}
 
       {study.visuals && study.visuals.length > 0 ? (
         <CaseVisuals visuals={study.visuals} caption={study.visualsNote} title={study.visualsTitle ?? "Visuals"} />
