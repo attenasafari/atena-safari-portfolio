@@ -2,7 +2,6 @@ import { CareerTimeline } from "@/components/CareerTimeline";
 import { FeaturedCases } from "@/components/FeaturedCases";
 import { Hero } from "@/components/Hero";
 import { HowIWork } from "@/components/HowIWork";
-import { TokenPlayground } from "@/components/TokenPlayground";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -17,7 +16,6 @@ export default function HomePage() {
     <>
       <Hero />
       <FeaturedCases />
-      <TokenPlayground />
       <HowIWork />
       <CareerTimeline />
     </>

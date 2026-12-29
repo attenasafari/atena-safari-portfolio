@@ -19,12 +19,6 @@ const previews: Record<string, { src: string; alt: string; tone: string; wide?: 
     alt: "Achareh customer home after the redesign",
     tone: "#e7f4f1",
   },
-  "achareh-design-system": {
-    src: "/cases/achareh-design-system/brandbook-color-system.png",
-    alt: "Expert color roles from the Achareh design system",
-    tone: "#f5f1e8",
-    wide: true,
-  },
 };
 
 export function FeaturedCases() {
@@ -34,7 +28,7 @@ export function FeaturedCases() {
     <section id="work" className="mx-auto w-full max-w-[var(--content-max)] px-[var(--page-pad)] py-16">
       <h2 className="display text-4xl text-[var(--navy)] sm:text-5xl">Selected work</h2>
       <p className="mt-4 max-w-2xl text-[var(--ink-muted)]">
-        Moving calculator, My Desk, customer home, the design system, expert messages, and 780.IR.
+        Moving calculator, My Desk, customer home, expert messages, and 780.IR.
       </p>
       <ul className="mt-8 grid gap-5 md:grid-cols-2">
         {cases.map((study) => {
